@@ -142,7 +142,7 @@ public sealed class LocalRepository : IAsyncDisposable
 
     public IEnumerable<FullPath> FindFile(string globPattern, GlobOptions options = GlobOptions.None)
     {
-        var glob = Glob.Parse(globPattern, options);
+        var glob = Glob.Parse(globPattern, GlobDialect.Standard, options);
         return glob.EnumerateFiles(RootPath).Select(FullPath.FromPath).Where(IncludeFile);
     }
 

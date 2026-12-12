@@ -134,8 +134,8 @@ internal sealed class GitRepository : IAsyncDisposable
     {
         var command = ProcessWrapper.Create("git")
             .WithArguments(GetCommandArguments(arguments))
-            .AddOutputStream(_testOutputHelper.WriteLine)
-            .AddErrorStream(_testOutputHelper.WriteLine);
+            .AddOutputStream(OutputTarget.ToTextDelegate(line => _testOutputHelper.WriteLine(line)))
+            .AddErrorStream(OutputTarget.ToTextDelegate(line => _testOutputHelper.WriteLine(line)));
 
         if (!checkExitCode)
         {
