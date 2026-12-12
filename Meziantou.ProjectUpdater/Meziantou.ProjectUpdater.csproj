@@ -1,7 +1,7 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <TargetFramework>net10.0</TargetFramework>
+    <TargetFramework>net11.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
   </PropertyGroup>
@@ -15,14 +15,14 @@
       <PrivateAssets>all</PrivateAssets>
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
     </PackageReference>
-    <PackageReference Include="Meziantou.Framework.Globbing" Version="3.0.4" />
-    <PackageReference Include="Meziantou.Framework.Http" Version="1.0.7" />
-    <PackageReference Include="Meziantou.Framework.ProcessWrapper" Version="1.0.15" />
-    <PackageReference Include="Meziantou.Framework.Slug" Version="1.0.8" />
-    <PackageReference Include="Meziantou.Framework.TemporaryDirectory" Version="2.0.2" />
-    <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" Version="10.0.8" />
+    <PackageReference Include="Meziantou.Framework.Globbing" Version="5.0.13" />
+    <PackageReference Include="Meziantou.Framework.Http" Version="2.0.4" />
+    <PackageReference Include="Meziantou.Framework.ProcessWrapper" Version="2.0.18" />
+    <PackageReference Include="Meziantou.Framework.Slug" Version="2.0.6" />
+    <PackageReference Include="Meziantou.Framework.TemporaryDirectory" Version="3.0.21" />
+    <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" Version="11.0.0" />
     <PackageReference Include="Microsoft.TeamFoundationServer.Client" Version="20.256.2" />
-    <PackageReference Include="System.Configuration.ConfigurationManager" Version="10.0.8" />
+    <PackageReference Include="System.Configuration.ConfigurationManager" Version="11.0.0" />
   </ItemGroup>
 
 </Project>

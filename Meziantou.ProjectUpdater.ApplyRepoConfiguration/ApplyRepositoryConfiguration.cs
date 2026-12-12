@@ -28,8 +28,8 @@ internal sealed class ApplyRepositoryConfiguration : IProjectUpdater
 
         await ProcessWrapper.Create(path)
             .WithArguments(["--recurse", repo.RootPath])
-            .AddOutputStream(line => context.Logger.LogInformation("{StdOut}", line))
-            .AddErrorStream(line => context.Logger.LogInformation("{StdErr}", line))
+            .AddOutputStream(OutputTarget.ToTextDelegate(line => context.Logger.LogInformation("{StdOut}", line)))
+            .AddErrorStream(OutputTarget.ToTextDelegate(line => context.Logger.LogInformation("{StdErr}", line)))
             .ExecuteAsync();
 
         return new ChangeDescription("Apply repository configuration")
