@@ -10,12 +10,12 @@
     <PackageVersion Include="Meziantou.Extensions.Logging.Xunit.v3" Version="3.0.14" />
     <PackageVersion Include="Meziantou.Framework" Version="7.0.0" />
     <PackageVersion Include="Meziantou.Framework.CommandLine" Version="4.0.6" />
-    <PackageVersion Include="Meziantou.Framework.DependencyScanning" Version="3.0.41" />
-    <PackageVersion Include="Meziantou.Framework.Globbing" Version="5.0.13" />
+    <PackageVersion Include="Meziantou.Framework.DependencyScanning" Version="3.0.45" />
+    <PackageVersion Include="Meziantou.Framework.Globbing" Version="5.0.14" />
     <PackageVersion Include="Meziantou.Framework.Http" Version="2.0.4" />
     <PackageVersion Include="Meziantou.Framework.ProcessWrapper" Version="2.0.18" />
-    <PackageVersion Include="Meziantou.Framework.Slug" Version="2.0.6" />
-    <PackageVersion Include="Meziantou.Framework.TemporaryDirectory" Version="3.0.21" />
+    <PackageVersion Include="Meziantou.Framework.Slug" Version="2.0.7" />
+    <PackageVersion Include="Meziantou.Framework.TemporaryDirectory" Version="3.0.22" />
     <PackageVersion Include="Meziantou.Framework.Yaml" Version="2.0.23" />
     <PackageVersion Include="Microsoft.Deployment.DotNet.Releases" Version="1.0.2" />
     <PackageVersion Include="Microsoft.Extensions.Logging.Abstractions" Version="11.0.1" />
