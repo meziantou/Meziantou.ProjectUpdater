@@ -50,4 +50,50 @@ public class AddPermissionToJiraWorkflowTests
                   id-token: write
             """, actualFileContent);
     }
+
+    [Fact]
+    public async Task PreservesFormattingAndRemovesAllInputs()
+    {
+        await using var context = new ProjectUpdaterTestContext()
+        {
+            ProjectUpdater = new AddPermissionToJiraWorkflow(),
+        };
+
+        var repo = await context.CreateGitRepository();
+        await repo.Commit("dummy", [(".github/workflows/jira.yml", """
+            name:   'Jira' # name
+
+            jobs:
+              call-workflow-jira:
+                uses: "workleap/wl-reusable-workflows/.github/workflows/reusable-jira-workflow.yml@main" # shared
+                with:
+                  branch_name: ${{ github.head_ref }}
+                  other: value
+                permissions:
+                  id-token: write
+                  contents: read # checkout
+
+              other:
+                runs-on:   ubuntu-latest
+
+            """)]);
+        await context.RunAsync();
+
+        string actualFileContent = await repo.GetFileContentAsString("add-pull-requests-write-permissions-to-the-jira-job", ".github/workflows/jira.yml");
+        Assert.Equal("""
+            name:   'Jira' # name
+
+            jobs:
+              call-workflow-jira:
+                uses: "workleap/wl-reusable-workflows/.github/workflows/reusable-jira-workflow.yml@main" # shared
+                permissions:
+                  id-token: write
+                  contents: read # checkout
+                  pull-requests: write
+
+              other:
+                runs-on:   ubuntu-latest
+
+            """, actualFileContent);
+    }
 }
