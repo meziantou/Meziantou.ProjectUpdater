@@ -12,11 +12,11 @@
   </ItemGroup>
 
   <ItemGroup>
-    <PackageReference Include="Meziantou.Framework" Version="6.0.23" />
+    <PackageReference Include="Meziantou.Framework" Version="7.0.0" />
     <PackageReference Include="Meziantou.Framework.CommandLine" Version="4.0.6" />
     <PackageReference Include="Meziantou.Framework.DependencyScanning" Version="3.0.41" />
     <PackageReference Include="Microsoft.Deployment.DotNet.Releases" Version="1.0.2" />
-    <PackageReference Include="Microsoft.Extensions.Logging.Console" Version="11.0.0" />
+    <PackageReference Include="Microsoft.Extensions.Logging.Console" Version="11.0.1" />
     <PackageReference Include="NuGet.Protocol" Version="8.0.1" />
   </ItemGroup>
 

@@ -1,6 +1,5 @@
-﻿using System.Text;
-using Meziantou.Framework;
-using YamlDotNet.RepresentationModel;
+﻿using Meziantou.Framework;
+using Meziantou.Framework.Yaml.Nodes;
 using static Meziantou.ProjectUpdater.Console.Internals.YamlParserUtilities;
 
 namespace Meziantou.ProjectUpdater.Console.Updaters;
@@ -23,51 +22,39 @@ internal class AddPermissionToJiraWorkflow : IProjectUpdater
         if (yaml is null)
             return;
 
-        foreach (var document in yaml.Documents)
+        foreach (var document in yaml)
         {
-            if (document.RootNode is not YamlMappingNode rootNode)
+            if (document.Contents is not YamlMapping rootNode)
                 continue;
 
             var jobsNode = GetPropertyValue(rootNode, "jobs", StringComparison.OrdinalIgnoreCase);
-            if (jobsNode is YamlMappingNode jobs)
+            if (jobsNode is YamlMapping jobs)
             {
-                foreach (var job in jobs.Children)
+                foreach (var job in jobs)
                 {
                     var uses = GetPropertyValue(job.Value, "uses", StringComparison.Ordinal);
                     var permissions = GetPropertyValue(job.Value, "permissions", StringComparison.Ordinal);
                     var with = GetProperty(job.Value, "with", StringComparison.Ordinal);
                     if (permissions is not null && GetScalarValue(uses)?.Contains("workleap/wl-reusable-workflows/.github/workflows/reusable-jira-workflow.yml", StringComparison.Ordinal) is true)
                     {
-                        var child = GetProperty(permissions, "contents", StringComparison.Ordinal);
+                        var contents = GetProperty(permissions, "contents", StringComparison.Ordinal);
                         var pullRequest = GetPropertyValue(permissions, "pull-requests", StringComparison.Ordinal);
                         if (pullRequest is null)
                         {
-                            // Add pull-requests: write
-                            var line = permissions.End.Line;
-                            await repository.UpdateFileAsync(path, text =>
+                            // Remove "with"
+                            if (with is not null)
                             {
-                                var sb = new StringBuilder();
-                                var index = 0;
-                                foreach (var (line, eol) in text.SplitLines())
-                                {
-                                    index++;
+                                ((YamlMapping)job.Value!).Remove(with.Value.Key);
+                            }
 
-                                    // Remove "with"
-                                    if (with is not null && index >= with.Value.Key.Start.Line && index <= with.Value.Value.End.Line)
-                                    {
-                                        continue;
-                                    }
+                            // Add pull-requests: write
+                            if (contents is not null)
+                            {
+                                var permissionsMapping = (YamlMapping)permissions;
+                                permissionsMapping.Insert(permissionsMapping.IndexOf(contents.Value) + 1, new(new YamlValue("pull-requests"), new YamlValue("write")));
+                            }
 
-                                    sb.Append(line).Append(eol);
-                                    if (index == child?.Key.End.Line)
-                                    {
-                                        sb.Append(' ', (int)child?.Key.Start.Column! - 1);
-                                        sb.Append($"pull-requests: write").Append(eol);
-                                    }
-                                }
-
-                                return sb.ToString();
-                            });
+                            await repository.UpdateFileAsync(path, (string _) => yaml.ToStringPreservingFormatting());
 
                             return;
                         }
