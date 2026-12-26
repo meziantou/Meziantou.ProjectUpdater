@@ -12,15 +12,15 @@
   </ItemGroup>
 
   <ItemGroup>
-    <PackageReference Include="Meziantou.Framework" Version="7.0.0" />
-    <PackageReference Include="Meziantou.Framework.CommandLine" Version="4.0.6" />
-    <PackageReference Include="Meziantou.Framework.DependencyScanning" Version="3.0.41" />
-    <PackageReference Include="Meziantou.Framework.Yaml" Version="2.0.23" />
-    <PackageReference Include="Microsoft.Deployment.DotNet.Releases" Version="1.0.2" />
-    <PackageReference Include="Microsoft.Extensions.Logging.Console" Version="11.0.1" />
-    <PackageReference Include="NuGet.Protocol" Version="8.0.1" />
-    <PackageReference Include="System.Configuration.ConfigurationManager" Version="11.0.1" />
-    <PackageReference Include="System.Security.Cryptography.Pkcs" Version="11.0.1" />
+    <PackageReference Include="Meziantou.Framework" />
+    <PackageReference Include="Meziantou.Framework.CommandLine" />
+    <PackageReference Include="Meziantou.Framework.DependencyScanning" />
+    <PackageReference Include="Meziantou.Framework.Yaml" />
+    <PackageReference Include="Microsoft.Deployment.DotNet.Releases" />
+    <PackageReference Include="Microsoft.Extensions.Logging.Console" />
+    <PackageReference Include="NuGet.Protocol" />
+    <PackageReference Include="System.Configuration.ConfigurationManager" />
+    <PackageReference Include="System.Security.Cryptography.Pkcs" />
   </ItemGroup>
 
   <ItemGroup>
