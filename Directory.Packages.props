@@ -2,6 +2,7 @@
 
   <PropertyGroup>
     <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
+    <CentralPackageTransitivePinningEnabled>true</CentralPackageTransitivePinningEnabled>
   </PropertyGroup>
 
   <ItemGroup>
@@ -24,9 +25,14 @@
     <PackageVersion Include="NuGet.Protocol" Version="8.0.1" />
     <PackageVersion Include="System.Configuration.ConfigurationManager" Version="11.0.1" />
     <PackageVersion Include="System.Memory.Data" Version="11.0.1" />
-    <PackageVersion Include="System.Security.Cryptography.Pkcs" Version="11.0.1" />
     <PackageVersion Include="xunit.runner.visualstudio" Version="4.0.2" />
     <PackageVersion Include="xunit.v3" Version="4.0.4" />
+  </ItemGroup>
+
+  <!-- Transitive dependencies pinned to patched versions -->
+  <ItemGroup>
+    <PackageVersion Include="System.Security.Cryptography.Pkcs" Version="11.0.1" />
+    <PackageVersion Include="System.Security.Cryptography.Xml" Version="11.0.1" />
   </ItemGroup>
 
 </Project>

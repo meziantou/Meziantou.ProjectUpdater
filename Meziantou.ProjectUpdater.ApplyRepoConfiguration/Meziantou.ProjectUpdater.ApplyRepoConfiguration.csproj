@@ -18,7 +18,6 @@
     <PackageReference Include="Microsoft.Deployment.DotNet.Releases" />
     <PackageReference Include="Microsoft.Extensions.Logging.Console" />
     <PackageReference Include="NuGet.Protocol" />
-    <PackageReference Include="System.Security.Cryptography.Pkcs" />
   </ItemGroup>
 
   <ItemGroup>
