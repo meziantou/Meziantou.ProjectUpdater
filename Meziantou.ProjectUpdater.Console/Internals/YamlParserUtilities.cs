@@ -1,5 +1,4 @@
-﻿using YamlDotNet.Core;
-using YamlDotNet.RepresentationModel;
+﻿using Meziantou.Framework.Yaml.Nodes;
 
 namespace Meziantou.ProjectUpdater.Console.Internals;
 
@@ -21,10 +20,7 @@ internal static class YamlParserUtilities
     {
         try
         {
-            var reader = new MergingParser(new Parser(textReader));
-            var yaml = new YamlStream();
-            yaml.Load(reader);
-            return yaml;
+            return YamlStream.Load(textReader);
         }
         catch
         {
@@ -32,18 +28,18 @@ internal static class YamlParserUtilities
         }
     }
 
-    public static YamlNode? GetPropertyValue(YamlNode node, string propertyName, StringComparison stringComparison)
+    public static YamlNode? GetPropertyValue(YamlNode? node, string propertyName, StringComparison stringComparison)
     {
         return GetProperty(node, propertyName, stringComparison)?.Value;
     }
     
-    public static KeyValuePair<YamlNode, YamlNode>? GetProperty(YamlNode node, string propertyName, StringComparison stringComparison)
+    public static KeyValuePair<YamlNode, YamlNode?>? GetProperty(YamlNode? node, string propertyName, StringComparison stringComparison)
     {
-        if (node is YamlMappingNode mapping)
+        if (node is YamlMapping mapping)
         {
-            foreach (var child in mapping.Children)
+            foreach (var child in mapping)
             {
-                if (child.Key is YamlScalarNode scalar && string.Equals(scalar.Value, propertyName, stringComparison))
+                if (child.Key is YamlValue scalar && string.Equals(scalar.Value, propertyName, stringComparison))
                     return child;
             }
         }
@@ -53,7 +49,7 @@ internal static class YamlParserUtilities
 
     public static string? GetScalarValue(YamlNode? node)
     {
-        if (node is YamlScalarNode scalar && scalar.Value is not null)
+        if (node is YamlValue scalar)
             return scalar.Value;
 
         return null;
