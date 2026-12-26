@@ -17,7 +17,7 @@
     <PackageReference Include="Meziantou.Framework.DependencyScanning" Version="3.0.41" />
     <PackageReference Include="Microsoft.Deployment.DotNet.Releases" Version="1.0.2" />
     <PackageReference Include="Microsoft.Extensions.Logging.Console" Version="11.0.0" />
-    <PackageReference Include="NuGet.Protocol" Version="7.6.0" />
+    <PackageReference Include="NuGet.Protocol" Version="8.0.1" />
     <PackageReference Include="System.Configuration.ConfigurationManager" Version="11.0.0" />
     <PackageReference Include="YamlDotNet" Version="18.0.0" />
   </ItemGroup>
